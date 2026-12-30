@@ -15,6 +15,8 @@ rm -rf "${BUNDLE}"
 mkdir -p "${BUNDLE}/Contents/MacOS"
 mkdir -p "${BUNDLE}/Contents/Resources"
 
+cp "Resources/AppIcon.icns" "${BUNDLE}/Contents/Resources/AppIcon.icns"
+
 cp ".build/release/${APP_NAME}" "${BUNDLE}/Contents/MacOS/"
 
 cat > "${BUNDLE}/Contents/Info.plist" << 'PLIST'
@@ -30,6 +32,8 @@ cat > "${BUNDLE}/Contents/Info.plist" << 'PLIST'
     <string>AirPodsLinker</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
     <key>CFBundleShortVersionString</key>
     <string>1.0</string>
     <key>CFBundleVersion</key>
